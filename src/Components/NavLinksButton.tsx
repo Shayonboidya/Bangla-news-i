@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 
 const NavLinksButton = ({ navsData }: { navsData: INav[] }) => {
     const pathname = usePathname();
-
+    
     return (
         <div>
             <div className="flex items-center justify-center gap-1 sm:gap-2 overflow-x-auto whitespace-nowrap scrollbar-hide w-full">

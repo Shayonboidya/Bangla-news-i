@@ -3,73 +3,75 @@
 
 import { Inews } from '@/Type';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState } from 'react';
 
 export const MainNewsSection = ({ news }: { news: Inews }) => {
     return (
+        <Link href={`/news/${news.id}`}>
+            <div className="group w-full overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-md transition-all duration-300 hover:shadow-xl">
 
-        <div className="group w-full overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-md transition-all duration-300 hover:shadow-xl">
+                {/* News Image */}
+                <div className="relative overflow-hidden bg-base-300">
+                    {news.imageUrl ? (
+                        <Image
+                            src={news.imageUrl}
+                            alt={news.imageAlt || news.title || "News image"}
+                            width={900}
+                            height={550}
+                            className="h-64 sm:h-80 lg:h-[380px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                    ) : (
+                        <div className="flex h-64 sm:h-80 lg:h-[380px] w-full items-center justify-center text-base-content/50">
+                            No Image Available
+                        </div>
+                    )}
 
-            {/* News Image */}
-            <div className="relative overflow-hidden bg-base-300">
-                {news.imageUrl ? (
-                    <Image
-                        src={news.imageUrl}
-                        alt={news.imageAlt || news.title || "News image"}
-                        width={900}
-                        height={550}
-                        className="h-64 sm:h-80 lg:h-[380px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                ) : (
-                    <div className="flex h-64 sm:h-80 lg:h-[380px] w-full items-center justify-center text-base-content/50">
-                        No Image Available
-                    </div>
-                )}
+                    {/* Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-
-                {/* Featured Badge */}
-                <span className="absolute left-4 top-4 rounded-md bg-primary px-3 py-1.5 text-xs font-bold text-primary-content shadow-lg">
-                    প্রধান খবর
-                </span>
-            </div>
-
-            {/* News Content */}
-            <div className="space-y-3 p-4 sm:p-6">
-
-                {/* Date */}
-                {news.firstPublished && (
-                    <div className="flex items-center gap-2 text-xs text-base-content/50">
-                        <span>📅</span>
-                        <span>{news.firstPublished}</span>
-                    </div>
-                )}
-
-                {/* Title */}
-                <h2 className="text-xl font-bold leading-relaxed text-base-content transition-colors group-hover:text-primary sm:text-2xl">
-                    {news.title}
-                </h2>
-
-                {/* Description */}
-                {news.description && (
-                    <p className="line-clamp-3 text-sm leading-7 text-base-content/70 sm:text-base">
-                        {news.description}
-                    </p>
-                )}
-
-                {/* Read More */}
-                <div className="flex items-center justify-between border-t border-base-300 pt-3">
-                    <span className="text-sm font-semibold text-primary">
-                        বিস্তারিত পড়ুন
-                    </span>
-                    <span className="text-lg text-primary transition-transform group-hover:translate-x-1">
-                        →
+                    {/* Featured Badge */}
+                    <span className="absolute left-4 top-4 rounded-md bg-primary px-3 py-1.5 text-xs font-bold text-primary-content shadow-lg">
+                        প্রধান খবর
                     </span>
                 </div>
 
+                {/* News Content */}
+                <div className="space-y-3 p-4 sm:p-6">
+
+                    {/* Date */}
+                    {news.firstPublished && (
+                        <div className="flex items-center gap-2 text-xs text-base-content/50">
+                            <span>📅</span>
+                            <span>{news.firstPublished}</span>
+                        </div>
+                    )}
+
+                    {/* Title */}
+                    <h2 className="text-xl font-bold leading-relaxed text-base-content transition-colors group-hover:text-primary sm:text-2xl">
+                        {news.title}
+                    </h2>
+
+                    {/* Description */}
+                    {news.description && (
+                        <p className="line-clamp-3 text-sm leading-7 text-base-content/70 sm:text-base">
+                            {news.description}
+                        </p>
+                    )}
+
+                    {/* Read More */}
+                    <div className="flex items-center justify-between border-t border-base-300 pt-3">
+                        <span className="text-sm font-semibold text-primary">
+                            বিস্তারিত পড়ুন
+                        </span>
+                        <span className="text-lg text-primary transition-transform group-hover:translate-x-1">
+                            →
+                        </span>
+                    </div>
+
+                </div>
             </div>
-        </div>
+        </Link>
 
     );
 };
