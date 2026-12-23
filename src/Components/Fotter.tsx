@@ -74,7 +74,7 @@ const Footer = () => {
 
                         <ul className="space-y-3 text-sm text-gray-400">
                             <li>Email: info@banglanewsi.com</li>
-                            <li>Phone: +880 1XXXXXXXXX</li>
+                            <li>Phone: +880 1936864394</li>
                             <li>Address: Bangladesh</li>
                         </ul>
                     </div>
@@ -84,11 +84,11 @@ const Footer = () => {
                 <div className="border-t border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-500">
 
                     <p>
-                        © {new Date().getFullYear()} Bangla News i. All rights reserved.
+                        © 2026 Bangla News i. All rights reserved.
                     </p>
 
                     <p>
-                        Developed with ❤️ by <span className="text-red-500 font-semibold">Shayon</span>
+                        Developed with by <a href={`https://www.facebook.com/shayon.boidya/`} className="text-red-500 font-semibold">Shayon</a>
                     </p>
                 </div>
             </div>

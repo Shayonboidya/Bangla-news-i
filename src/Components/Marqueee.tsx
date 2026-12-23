@@ -67,7 +67,7 @@ const MarqueePage = async () => {
                         >
                             {marqueeData.map((news) => (
                                 <Link
-                                    href={`news/${news.id}`}
+                                    href={`/news/${news.id}`}
                                     key={news.id}
                                     className="inline-flex items-center gap-3 px-2 text-sm sm:text-base font-medium transition-colors hover:text-red-600"
                                 >
