@@ -1,5 +1,5 @@
 import { Inews } from "@/Type";
-import NewsCardPage from "./NewsCard";
+import Link from "next/link";
 
 
 const MostReadNewsPage = async () => {
@@ -32,18 +32,20 @@ const MostReadNewsPage = async () => {
                         key={mostReadNews.id || idx}
                         className="flex items-start gap-3 py-4 group cursor-pointer"
                     >
-                        {/* Number */}
-                        <span className="text-2xl font-extrabold text-gray-300 group-hover:text-red-700 transition-colors min-w-8">
-                            {String(idx + 1).padStart(2, "0")}
-                        </span>
+                        <Link href={`/news/${mostReadNews.id}`}>
+                            {/* Number */}
+                            <span className="text-2xl font-extrabold text-gray-300 group-hover:text-red-700 transition-colors min-w-8">
+                                {String(idx + 1).padStart(2, "0")}
+                            </span>
 
-                        {/* Title */}
+                            {/* Title */}
 
-                        <h3
-                            // onClick={() => <NewsCardPage news={mostReadNews}></NewsCardPage>}
-                            className="text-sm sm:text-base font-medium text-gray-800 leading-6 group-hover:text-red-700 transition-colors">
-                            {mostReadNews.title}
-                        </h3>
+                            <h3
+                                // onClick={() => <NewsCardPage news={mostReadNews}></NewsCardPage>}
+                                className="text-sm sm:text-base font-medium text-gray-800 leading-6 group-hover:text-red-700 transition-colors">
+                                {mostReadNews.title}
+                            </h3>
+                        </Link>
                     </div>
                 ))}
 

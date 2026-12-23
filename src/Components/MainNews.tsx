@@ -9,7 +9,7 @@ import { useState } from 'react';
 export const MainNewsSection = ({ news }: { news: Inews }) => {
     return (
         <Link href={`/news/${news.id}`}>
-            <div className="group w-full overflow-hidden rounded-2xl border border-base-300 bg-base-100 shadow-md transition-all duration-300 hover:shadow-xl">
+            <div className="group w-full overflow-hidden rounded-2xl borde border-base-300 bg-base-100 shadow-md transition-all duration-300 hover:shadow-xl">
 
                 {/* News Image */}
                 <div className="relative overflow-hidden bg-base-300">
