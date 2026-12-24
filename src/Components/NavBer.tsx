@@ -1,6 +1,7 @@
 import Image from "next/image";
 import NavLinksPage from "./NavLinks";
 import Link from "next/link";
+import UserInfoPage from "./UserInfo";
 
 const NavBerPage = () => {
     return (
@@ -31,16 +32,7 @@ const NavBerPage = () => {
                     </div>
 
                     {/* Authentication Buttons */}
-                    <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
-                        
-                        <Link href={"/sign-in"} className="btn btn-outline border-gray-300 text-gray-700 hover:bg-gray-100 flex-1 sm:flex-none">
-                            সাইন ইন
-                        </Link>
-
-                        <Link href={""} className="btn bg-red-600 hover:bg-red-700 border-red-600 text-white flex-1 sm:flex-none">
-                            সাইন আউট
-                        </Link>
-                    </div>
+                    <UserInfoPage />
 
                 </div>
             </nav>

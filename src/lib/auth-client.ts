@@ -4,4 +4,11 @@ export const authClent = createAuthClient({
     baseURL: process.env.BETTER_AUTH_URL,
 })
 
-export const { signIn, signUp, useSession } = createAuthClient()
+export const {
+     signIn, 
+    signUp, 
+    signOut,
+    changeEmail,
+    changePassword,
+    sendVerificationEmail,  
+    useSession } = createAuthClient()
