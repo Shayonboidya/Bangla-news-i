@@ -26,9 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="container mx-auto">
           <NavBerPage></NavBerPage>
           <MarqueePage></MarqueePage>
-          <main>
-            {children}
-          </main>
+          {children}
           <Footer></Footer>
         </main>
 
