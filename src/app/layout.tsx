@@ -4,7 +4,7 @@ import "./globals.css";
 import NavBerPage from "@/Components/NavBer";
 import MarqueePage from "@/Components/Marqueee";
 import Footer from "@/Components/Fotter";
-import { Toast } from "@heroui/react";
+import { Toaster } from "react-hot-toast";
 
 const notoSerifBengali = Noto_Serif_Bengali({
   subsets: ["latin", "bengali"],
@@ -25,11 +25,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <main className="container mx-auto">
-          <Toast.Provider placement="top end" />
-          <NavBerPage></NavBerPage>
-          <MarqueePage></MarqueePage>
+          <Toaster position="top-center" />
+          <NavBerPage/>
+          <MarqueePage/>
           {children}
-          <Footer></Footer>
+          <Footer/>
         </main>
 
       </body>

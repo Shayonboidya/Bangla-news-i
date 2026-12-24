@@ -4,6 +4,7 @@ import { signIn } from "@/lib/auth-client";
 import { Check, Eye, EyeSlash } from "@gravity-ui/icons";
 import { Button, Description, FieldError, Form, Input, Label, TextField, InputGroup } from "@heroui/react";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 const SignInPage = () => {
 
@@ -20,7 +21,12 @@ const SignInPage = () => {
             callbackURL: "/"
         })
 
-        console.log(resdata, error);
+        // console.log(resdata, error);
+        if(resdata)
+            toast.success("Login sucessfully");
+        
+        if(error)
+            toast.error(error?.message as string);
     };
 
     return (

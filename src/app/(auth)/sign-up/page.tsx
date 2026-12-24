@@ -2,8 +2,9 @@
 
 import { signUp } from "@/lib/auth-client";
 import { Check, Eye, EyeSlash } from "@gravity-ui/icons";
-import { Button, Description, FieldError, Form, Input, Label, TextField, InputGroup, toast } from "@heroui/react";
+import { Button, Description, FieldError, Form, Input, Label, TextField, InputGroup } from "@heroui/react";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 const SignUpPage = () => {
 
@@ -20,9 +21,12 @@ const SignUpPage = () => {
             callbackURL: "/"
         })
 
-        console.log(resdata, error);
+        // console.log(resdata, error);
+        if(resdata)
+            toast.success("Login sucessfully");
+        
         if(error)
-            toast.danger(error?.message);
+            toast.error(error?.message as string);
     };
 
     return (

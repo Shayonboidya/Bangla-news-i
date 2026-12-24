@@ -2,6 +2,7 @@
 import { signOut, useSession } from '@/lib/auth-client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import toast from 'react-hot-toast';
 
 const UserInfoPage = () => {
     const { data: session, isPending, error } = useSession();
@@ -19,6 +20,7 @@ const UserInfoPage = () => {
                 },
             },
         });
+        toast.success("Log out successfully.");
     }
 
     return (
