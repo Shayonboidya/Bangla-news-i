@@ -164,7 +164,7 @@ const EditProfilePage = () => {
             <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
                 <p>Please login to edit your profile.</p>
                 <button
-                    onClick={() => router.push("/login")}
+                    onClick={() => router.push("/sign-in")}
                     className="btn btn-primary"
                 >
                     Login
