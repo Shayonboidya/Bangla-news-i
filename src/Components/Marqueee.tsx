@@ -3,21 +3,7 @@ import Link from 'next/link';
 import React, { Suspense } from 'react';
 import MarqueeText from 'react-marquee-text';
 import 'react-marquee-text/dist/styles.css';
-
-interface IMarqueeData {
-    id: string;
-    title: string;
-    description: string;
-    link: string;
-    imageUrl: string;
-    imageAlt: string;
-    category: string;
-    type: string;
-    isLive: boolean;
-    firstPublished: null;
-    lastPublished: null;
-    source: string;
-}
+import { IMarqueeData } from '../Type';
 
 const MarqueePage = async () => {
     const res = await fetch(

@@ -1,5 +1,6 @@
 "use client";
 
+import ProviderPage from "@/Components/Provider";
 import { signIn } from "@/lib/auth-client";
 import { Check, Eye, EyeSlash } from "@gravity-ui/icons";
 import { Button, Description, FieldError, Form, Input, Label, TextField, InputGroup } from "@heroui/react";
@@ -105,6 +106,9 @@ const SignInPage = () => {
                             Reset
                         </Button>
                     </div>
+
+                    {/* Provider */}
+                    <ProviderPage/>
                 </Form>
             </div>
         </div>

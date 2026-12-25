@@ -1,5 +1,6 @@
 "use client";
 
+import ProviderPage from "@/Components/Provider";
 import { signUp } from "@/lib/auth-client";
 import { Check, Eye, EyeSlash } from "@gravity-ui/icons";
 import { Button, Description, FieldError, Form, Input, Label, TextField, InputGroup } from "@heroui/react";
@@ -23,7 +24,7 @@ const SignUpPage = () => {
 
         // console.log(resdata, error);
         if(resdata)
-            toast.success("Login sucessfully");
+            toast.success("Sing Up sucessfully");
         
         if(error)
             toast.error(error?.message as string);
@@ -120,6 +121,10 @@ const SignUpPage = () => {
                             Reset
                         </Button>
                     </div>
+
+                    {/* provider */}
+                    <ProviderPage/>
+                    
                 </Form>
             </div>
         </div>

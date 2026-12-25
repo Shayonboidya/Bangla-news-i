@@ -52,7 +52,7 @@ export interface IDetailsNews {
     body: {
         type: "text" | "image" | "subheading";
         text?: string;
-        url?: string|null;
+        url?: string | null;
         width?: number;
         height?: number;
         caption?: string | null;
@@ -82,4 +82,19 @@ export interface INav {
     title: string;
     topicId: string | null;
     url: string;
+}
+
+export interface IMarqueeData {
+    id: string;
+    title: string;
+    description: string;
+    link: string;
+    imageUrl: string;
+    imageAlt: string;
+    category: string;
+    type: string;
+    isLive: boolean;
+    firstPublished: null;
+    lastPublished: null;
+    source: string;
 }
