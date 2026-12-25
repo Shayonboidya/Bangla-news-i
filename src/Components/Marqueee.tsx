@@ -49,7 +49,7 @@ const MarqueePage = async () => {
                         <MarqueeText
                             className="py-3"
                             direction="right"
-                            duration={25}
+                            duration={15}
                         >
                             {marqueeData.map((news) => (
                                 <Link
