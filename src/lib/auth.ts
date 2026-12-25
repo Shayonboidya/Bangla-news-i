@@ -10,7 +10,11 @@ export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client,
   }),
-
+  // emailVerification:{
+  //   sendVerificationEmail: async({user, url, token},request) =>{
+  //     void 
+  //   },
+  // },
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID as string,

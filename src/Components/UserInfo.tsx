@@ -28,7 +28,9 @@ const UserInfoPage = () => {
             {
                 session?.user ?
                     <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
-                        <h2>Welcome Mr. {session?.user?.name}</h2>
+                        <Link href={`/profile`}>
+                            <h2>Welcome Mr. {session?.user?.name}</h2>
+                        </Link>
                         <button
                             onClick={() => handelSignOut()}
                             className="btn bg-red-600 hover:bg-red-700 border-red-600 text-white flex-1 sm:flex-none">

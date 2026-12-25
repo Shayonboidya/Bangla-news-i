@@ -8,6 +8,7 @@ export const {
      signIn, 
     signUp, 
     signOut,
+    updateUser,
     changeEmail,
     changePassword,
     sendVerificationEmail,  
