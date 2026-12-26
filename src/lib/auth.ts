@@ -1,10 +1,9 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
-// import { MongoClient } from "mongodb";
+import { MongoClient } from "mongodb";
 
-// const client = new MongoClient(process.env.MONGODB_URL as string);
-// const db = client.db("Bangla_news_i");
-import { client, db } from "./mongodb";
+const client = new MongoClient(process.env.MONGODB_URL as string);
+const db = client.db("Bangla_news_i");
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL as string,
