@@ -16,7 +16,7 @@ const NavBerPage = () => {
                     <Link href={'/'}>
                         <div className="flex items-center gap-3">
                             <Image
-                                src="/images/logo.webp"
+                                src="/images/logo.jpg"
                                 width={55}
                                 height={55}
                                 alt="Bangla News Logo"
