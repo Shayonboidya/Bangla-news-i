@@ -1,15 +1,11 @@
+
 import Image from "next/image";
 import NavLinksPage from "./NavLinks";
 import UserInfoPage from "./UserInfo";
 import Link from "next/link";
+import CurrentDate from "./CurrentDate";
 
 const NavBerPage = () => {
-    const banglaDate = new Intl.DateTimeFormat("bn-BD", {
-        timeZone: "Asia/Dhaka",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-    }).format(new Date());
 
     return (
         <header className="w-full">
@@ -33,12 +29,7 @@ const NavBerPage = () => {
                                     Bangla News <span className="text-red-600">i</span>
                                 </h2>
 
-                                <p className="text-xs sm:text-sm text-gray-500 mt-1">
-                                    {/* {banglaDate} */}
-                                </p>
-                                <p className="text-xs sm:text-sm text-gray-500 mt-1">
-                                    {banglaDate} বঙ্গাব্দ
-                                </p>
+                                <CurrentDate/>                               
                             </div>
                         </div>
                     </Link>
