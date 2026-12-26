@@ -3,7 +3,6 @@ import Image from "next/image";
 import NavLinksPage from "./NavLinks";
 import UserInfoPage from "./UserInfo";
 import Link from "next/link";
-import CurrentDate from "./CurrentDate";
 
 const NavBerPage = () => {
 
