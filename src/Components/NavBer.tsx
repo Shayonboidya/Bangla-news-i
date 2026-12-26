@@ -29,7 +29,6 @@ const NavBerPage = () => {
                                     Bangla News <span className="text-red-600">i</span>
                                 </h2>
 
-                                <CurrentDate/>                               
                             </div>
                         </div>
                     </Link>
