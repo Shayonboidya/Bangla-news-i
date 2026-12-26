@@ -1,5 +1,6 @@
 import NewsCardPage from '@/Components/NewsCard';
 import { Inews } from '@/Type';
+import { notFound } from 'next/navigation';
 import React, { Suspense } from 'react';
 
 export const CetegortContant = async ({ params }: { params: Promise<{ cetegoryId: string }> }) => {
@@ -11,6 +12,9 @@ export const CetegortContant = async ({ params }: { params: Promise<{ cetegoryId
 
     const newses: Inews[] = data.data;
 
+    if(!newses){
+        return notFound();
+    }
 
     return (
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

@@ -2,6 +2,7 @@
 import { IDetailsNewsResponse } from "@/Type";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 export const NewsDetailsContant = async ({
@@ -19,7 +20,8 @@ export const NewsDetailsContant = async ({
     );
 
     if (!res.ok) {
-        throw new Error(`Failed to fetch news: ${res.status}`);
+        // throw new Error(`Failed to fetch news: ${res.status}`);
+        return notFound();
     }
 
     const result: IDetailsNewsResponse = await res.json();

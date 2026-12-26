@@ -4,6 +4,7 @@
 import { Inews } from '@/Type';
 import Image from 'next/image';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { useState } from 'react';
 
 export const MainNewsSection = ({ news }: { news: Inews }) => {
@@ -85,7 +86,7 @@ const MainNewsPage = ({ newses }: { newses: Inews[] }) => {
     );
 
     if (!selectedNews) {
-        return <p>No news available.</p>;
+        return notFound();
     }
 
     return (
