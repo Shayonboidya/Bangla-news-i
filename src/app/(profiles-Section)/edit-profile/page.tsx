@@ -287,7 +287,7 @@ const EditProfilePage = () => {
                             </label>
                         </div>
 
-                        {/* Email
+                        Email
                         <div className="form-control w-full mt-3">
                             <label className="label">
                                 <span className="label-text font-semibold">
@@ -313,7 +313,7 @@ const EditProfilePage = () => {
                                     Changing your email requires verification.
                                 </span>
                             </label>
-                        </div> */}
+                        </div>
 
                         {/* Current Email Status */}
                         <div className="alert mt-3">

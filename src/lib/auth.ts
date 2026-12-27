@@ -1,3 +1,4 @@
+import EmailVerificationPage from "@/Components/EmailVerification";
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
@@ -13,17 +14,6 @@ export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client,
   }),
-
-  emailVerification:{
-    sendVerificationEmail: async({user, url, token},request) =>{
-      void resend.emails.send({
-        from: 'Acme <onboarding@resend.dev>',
-        to: user.email,
-        subject: 'Reset your password',
-        html: `Click <a href="${url}">here</a> to reset your password.`,
-      })
-    },
-  },
   
   socialProviders: {
     google: {
@@ -39,4 +29,20 @@ export const auth = betterAuth({
     requireEmailVerification:true,
     enabled: true,
   },
+
+  emailVerification:{
+    sendVerificationEmail: async({user, url}) =>{
+      void resend.emails.send({
+        from: 'Acme <onboarding@resend.dev>',
+        to: user.email,
+        subject: 'Reset your password',
+        react:EmailVerificationPage({url, name:user.name}),
+      })
+    },
+    sendOnSignUp: true,
+		autoSignInAfterVerification: true,
+		expiresIn: 3600 //1 h
+  },
+
+
 })

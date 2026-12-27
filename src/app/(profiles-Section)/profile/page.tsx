@@ -2,13 +2,16 @@
 "use client";
 
 import { useSession } from "@/lib/auth-client";
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { UserRound, Mail, ShieldCheck, CalendarDays, Pencil, Lock } from "lucide-react";
 import Link from "next/link";
+import { setPassword } from "better-auth/api";
+import ChangePassword from "./ChangePassword";
 
 const ProfilePage = () => {
     const { data: session, isPending, error } = useSession();
+    const [changePassword , setChangePassword] = useState(false);
 
     if (isPending) {
         return (
@@ -159,11 +162,18 @@ const ProfilePage = () => {
                         </p>
                     </div>
 
-                    <button className="btn btn-outline btn-sm">
+                    <button 
+                    onClick={()=>setChangePassword(!changePassword)}
+                    className="btn btn-outline btn-sm">
                         Change Password
                     </button>
+                    
                 </div>
-
+                    {
+                        changePassword && <>
+                            <ChangePassword/>
+                        </>
+                    }
             </div>
 
         </div>

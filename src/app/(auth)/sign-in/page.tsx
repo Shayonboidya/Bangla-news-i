@@ -21,12 +21,12 @@ const SignInPage = () => {
             rememberMe: true,
             callbackURL: "/"
         })
-
-        // console.log(resdata, error);
-        if(resdata)
-            toast.success("Login sucessfully");
         
-        if(error)
+        // console.log(resdata, error);
+        if (resdata)
+            toast.success("Login sucessfully");
+
+        if (error)
             toast.error(error?.message as string);
     };
 
@@ -108,7 +108,7 @@ const SignInPage = () => {
                     </div>
 
                     {/* Provider */}
-                    <ProviderPage/>
+                    <ProviderPage />
                 </Form>
             </div>
         </div>

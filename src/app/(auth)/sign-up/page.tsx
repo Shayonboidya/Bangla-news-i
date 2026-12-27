@@ -24,7 +24,7 @@ const SignUpPage = () => {
 
         // console.log(resdata, error);
         if(resdata)
-            toast.success("Sing Up sucessfully");
+            toast.success("Cheack your Email.");
         
         if(error)
             toast.error(error?.message as string);
