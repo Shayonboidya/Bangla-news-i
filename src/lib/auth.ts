@@ -1,20 +1,30 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
+import { Resend } from "resend";
 
 const client = new MongoClient(process.env.MONGODB_URL as string);
 const db = client.db("Bangla_news_i");
+const resend = new Resend(process.env.RESEND_API_KEY as string);
+
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL as string,
   database: mongodbAdapter(db, {
     client,
   }),
-  // emailVerification:{
-  //   sendVerificationEmail: async({user, url, token},request) =>{
-  //     void 
-  //   },
-  // },
+
+  emailVerification:{
+    sendVerificationEmail: async({user, url, token},request) =>{
+      void resend.emails.send({
+        from: 'Acme <onboarding@resend.dev>',
+        to: user.email,
+        subject: 'Reset your password',
+        html: `Click <a href="${url}">here</a> to reset your password.`,
+      })
+    },
+  },
+  
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID as string,
@@ -26,6 +36,7 @@ export const auth = betterAuth({
     }
   },
   emailAndPassword: {
+    requireEmailVerification:true,
     enabled: true,
   },
 })
